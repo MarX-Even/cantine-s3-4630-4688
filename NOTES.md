@@ -94,6 +94,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
+1. Pour éviter les erreurs d’arrondi des nombres à virgule.  En PHP, 0.1 + 0.2 == 0.3 donne `false` : la somme vaut `0.30000000000000004`, à cause de la représentation approximative des nombres décimaux en binaire.
+2. On marque la réservation comme annulée pour garder son historique. Date d’annulation et le remboursement effectué.
 3. 

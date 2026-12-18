@@ -8,7 +8,7 @@ use DateTimeImmutable;
 use InvalidArgumentException;
 use PDO;
 
-class Niveau2
+class CalculPrix
 {
     public function __construct(private PDO $db) {}
 

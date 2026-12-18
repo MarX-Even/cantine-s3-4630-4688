@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use App\Annulation;
 use App\Database;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
@@ -22,7 +23,7 @@ Flight::route('GET /', function () {
     ]);
 });
 
-public function verifie_reservation(string $client ,string $menus ,string $couverts,string $date_debut,string $date_fin,string $date_jour): bool
+function verifie_reservation(string $client ,string $menus ,string $couverts,string $date_debut,string $date_fin,string $date_jour): bool
 {
    $pdo = Database::connexion();
 
@@ -69,11 +70,11 @@ public function verifie_reservation(string $client ,string $menus ,string $couve
             return $bool;
  }
 
-public function enregistrer( string $client ,string $menus ,string $couverts,string $date_debut,string $date_fin,string $date_jour): void
+function enregistrer( string $client ,string $menus ,string $couverts,string $date_debut,string $date_fin,string $date_jour): void
 {
     $pdo = Database::connexion();
     $sql ="INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation, date_annulation)
-        VALUES (?, ?, ?, ?, ?, 0, 'confirmee', ?)";
+        VALUES (?, ?, ?, ?, ?, 0, 'confirmee', ?, NULL)";
     $save = $pdo->prepare($sql);
     $save->execute([$client,$menus,$couverts,$date_debut,$date_fin,$date_jour]);     
 } 
@@ -88,6 +89,30 @@ public function enregistrer( string $client ,string $menus ,string $couverts,str
 //]);
 //
 //});
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $donnees = Flight::request()->data->getData();
+    $dateJour = (string) ($donnees['date_jour'] ?? '2026-03-02');
+
+    try {
+        $resultat = (new Annulation($pdo))->annulerReservation((int) $id, $dateJour);
+        $message = $resultat['message'];
+        $type = $resultat['ok'] ? 'succes' : 'erreur';
+    } catch (InvalidArgumentException $exception) {
+        $message = 'Annulation refusée : date du jour invalide';
+        $type = 'erreur';
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $type,
+        'saisie' => [],
+        'dateJour' => $dateJour,
+    ]);
+});
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
