@@ -22,6 +22,26 @@ Flight::route('GET /', function () {
     ]);
 });
 
+public function enregistrer( string $client , $menu , $couverts, $date_debut,$date_fin,$date_jour): void
+{
+    $sql = "insert into reservation values(client,menu,couverts,date_debut,date_fin,montant,status,date_reservation,date_annulation)
+        values (?,?,?,?,?,0,?,?,?)";
+    if ($client != null) {
+        
+    }
+} 
+
+
+Flight::route('POST /reserver', function () {
+    $pdo = Database::connexion();   
+    $donnees = Flight::request()->data->getData();
+    
+    Flight::render('accueil',[
+    'client'
+]);
+
+});
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();

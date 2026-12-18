@@ -4,8 +4,8 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | RANDRIAMITSIRY Sombiniaina Steven | ETU004630 |  |
-| Étudiant B | RAKOTOARISON Ideally Harena Mahaenindaza | ETU004688 |  |
+| Étudiant A | | ETU | |
+| Étudiant B | | ETU | |
 
 Adresse du dépôt public : 
 
