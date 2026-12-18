@@ -19,9 +19,11 @@ Une ligne par tâche (ou par correction importante).
 | | | | | |
 
 ## Difficultés rencontrées
+Trop long a se decider sur comment finir l'etape donc la solution et de diviser en 3 fonction , enregistrer , verifier si il y a pas les erreurs demander , et rediriger vers la page avec les message 
 
 (Un problème, la cause trouvée, la solution.)
 
 ## Apprentissages
 
 (Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+
