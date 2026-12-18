@@ -4,9 +4,9 @@
 
 - **Nom et prénom** : Rakotoarison Ideally Harena Mahaenindaza
 - **Numéro d'étudiant** : ETU 004688
-- **Rôle dans le binôme** : A ou B
-- **Dépôt** : 
-- **Binôme** :  Randriamitsiry Sombiniaina Steven
+- **Rôle dans le binôme** : A
+- **Dépôt** : https://github.com/MarX-Even/cantine-s3-4630-4688
+- **Binôme** :  Randriamitsiry Sombiniaina Steven (4630)
 
 ## Journal des tâches
 

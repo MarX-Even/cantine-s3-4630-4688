@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| | Nom et prénom | Numéro d'étudiant | Identifiant **GitHub** ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | **RANDRIAMITSIRY** Sombiniaina Steven | ETU004630 | MarX-Even |
+| Étudiant B | **RAKOTOARISON** Ideally Harena Mahaenindaza | ETU4688 | rakotoarisonharena0-lab |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/MarX-Even/cantine-s3-4630-4688
 
 ---
 
