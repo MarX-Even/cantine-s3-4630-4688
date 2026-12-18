@@ -23,20 +23,6 @@ Flight::route('GET /', function () {
     ]);
 });
 
-<<<<<<< HEAD
-function verifie_reservation(string $client ,string $menus ,string $couverts,string $date_debut,string $date_fin,string $date_jour): bool
-{
-   $pdo = Database::connexion();
-
-    ///Pour le cas R1
-        $trimClient = trim($client);
-        $R1Client = mb_strlen($trimClient);
-
-        $sqlMenu = "SELECT * from menus where  code = ? ";
-        $menu = $pdo->prepare($sqlMenu);
-        $menu->execute([$menus]);
-        $R1Menu = $menu->fetch();
-=======
      function verifie_reservation(string $client ,string $menus ,string $couverts,string $date_debut,string $date_fin,string $date_jour): bool
     {
     $pdo = Database::connexion();
@@ -45,7 +31,6 @@ function verifie_reservation(string $client ,string $menus ,string $couverts,str
             $R2 = false;
             $R3 = false;
             $R4 = false;
->>>>>>> 1c57108 (Etape 1 finale)
         
 
         ///Pour le cas R1
@@ -75,12 +60,6 @@ function verifie_reservation(string $client ,string $menus ,string $couverts,str
             $dateJour = DateTimeImmutable::createFromFormat('!Y-m-d', $trimJour);
             $errJour  = DateTimeImmutable::getLastErrors();
 
-<<<<<<< HEAD
-function enregistrer( string $client ,string $menus ,string $couverts,string $date_debut,string $date_fin,string $date_jour): void
-{
-    $pdo = Database::connexion();
-    $sql ="INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation, date_annulation)
-=======
             
                 if ($dateDebut != false && $dateFin != false && $dateJour != false &&
                 $errDebut == false && $errFin == false && $errJour == false
@@ -137,7 +116,6 @@ function enregistrer(string $client, string $menus, string $couverts, string $da
 {
     $pdo = Database::connexion();
     $sql = "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation, date_annulation)
->>>>>>> 1c57108 (Etape 1 finale)
         VALUES (?, ?, ?, ?, ?, 0, 'confirmee', ?, NULL)";
     $save = $pdo->prepare($sql);
     $save->execute([$client, $menus, $couverts, $date_debut, $date_fin, $date_jour]);
